@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.library.controller.DashboardController"
+      spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Live Library Overview" styleClass="section-heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ProgressIndicator fx:id="loadingIndicator" prefWidth="20" prefHeight="20" visible="false" managed="false"/>
+        <Button text="Refresh Stats" onAction="#refreshDashboard" styleClass="btn-secondary"/>
+    </HBox>
+
+    <!-- Summary Metric Cards -->
+    <HBox spacing="14">
+        <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Total Book Titles" styleClass="stat-label"/>
+            <Label fx:id="totalBooksLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Available Copies" styleClass="stat-label"/>
+            <Label fx:id="availableBooksLabel" text="0" styleClass="stat-value-accent"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Borrowed Copies" styleClass="stat-label"/>
+            <Label fx:id="borrowedBooksLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Active Members" styleClass="stat-label"/>
+            <Label fx:id="registeredMembersLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Overdue Loans" styleClass="stat-label"/>
+            <Label fx:id="overdueLoansLabel" text="0" styleClass="stat-value-warn"/>
+            <Label fx:id="outstandingFinesLabel" text="Fines: $0.00" styleClass="header-meta"/>
+        </VBox>
+    </HBox>
+
+    <!-- Chart + Recent Activity -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" spacing="10" prefWidth="360">
+            <Label text="Catalog by Category" styleClass="section-heading"/>
+            <PieChart fx:id="categoryPieChart" legendVisible="true" labelsVisible="true" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+            <Label text="Recent Borrowing Activity" styleClass="section-heading"/>
+            <TableView fx:id="recentLoansTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colLoanId" text="Loan #" prefWidth="65"/>
+                    <TableColumn fx:id="colCopyCode" text="Copy" prefWidth="90"/>
+                    <TableColumn fx:id="colBookTitle" text="Book Title" prefWidth="210"/>
+                    <TableColumn fx:id="colMemberName" text="Member" prefWidth="150"/>
+                    <TableColumn fx:id="colBorrowDate" text="Borrowed" prefWidth="95"/>
+                    <TableColumn fx:id="colDueDate" text="Due Date" prefWidth="95"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="90"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

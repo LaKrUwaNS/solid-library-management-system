@@ -1,0 +1,76 @@
+@startuml class-diagram
+!theme plain
+skinparam classAttributeIconSize 0
+
+abstract class LibraryItem {
+  - itemId : int
+  - title : String
+  - categoryName : String
+  - referenceOnly : boolean
+  + {abstract} borrow(memberCode : String) : String
+}
+
+class PhysicalBook {
+  - isbn : String
+  - authorId : int
+  - authorName : String
+  - publisher : String
+  - categoryId : int
+  - publicationYear : int
+  - totalCopies : int
+  - availableCopies : int
+  + borrow(memberCode : String) : String
+}
+
+class ReferenceBook {
+  + borrow(memberCode : String) : String
+}
+
+interface LibraryOperations {
+  + searchBooks(...)
+  + registerBook(...)
+  + deleteBook(...)
+  + searchMembers(...)
+  + registerMember(...)
+  + issueLoan(...)
+  + returnLoan(...)
+  + exportReportToCsv(...)
+  + sendOverdueNotification(...)
+}
+
+class LibraryManagementService {
+  - bookRepository : BookRepository
+  - memberRepository : MemberRepository
+  - loanRepository : LoanRepository
+  - fineRepository : FineRepository
+  - settingsRepository : SettingsRepository
+  - dashboardRepository : DashboardRepository
+  - fineCalculator : FineCalculator
+}
+
+class OverdueReminderPrinter {
+  + sendOverdueNotification(overdueLoan : Loan) : String
+}
+
+class FineCalculator {
+  + calculateOverdueDays(dueDate, returnDate) : int
+  + calculateFine(overdueDays, policy, rate, grace, cap) : BigDecimal
+}
+
+class DatabaseConnectionManager {
+  + getConnection() : Connection
+  + testConnection() : boolean
+}
+
+class AdminBootstrap {
+  + ensureInitialAdmin() : void
+}
+
+LibraryItem <|-- PhysicalBook
+PhysicalBook <|-- ReferenceBook
+LibraryOperations <|.. LibraryManagementService
+LibraryOperations <|.. OverdueReminderPrinter
+LibraryManagementService --> FineCalculator
+LibraryManagementService --> DatabaseConnectionManager
+AdminBootstrap --> DatabaseConnectionManager
+@enduml

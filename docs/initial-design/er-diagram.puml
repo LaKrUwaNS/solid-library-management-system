@@ -1,0 +1,139 @@
+@startuml er-diagram
+!theme plain
+hide circle
+skinparam linetype ortho
+
+entity "roles" as roles {
+  *role_id : SERIAL <<PK>>
+  --
+  *role_name : VARCHAR(30) <<UNIQUE>>
+  description : VARCHAR(255)
+}
+
+entity "users" as users {
+  *user_id : SERIAL <<PK>>
+  --
+  *username : VARCHAR(50) <<UNIQUE>>
+  *password_hash : VARCHAR(255)
+  *full_name : VARCHAR(100)
+  *role_id : INT <<FK>>
+  *is_active : BOOLEAN
+  *created_at : TIMESTAMP
+}
+
+entity "categories" as categories {
+  *category_id : SERIAL <<PK>>
+  --
+  *category_name : VARCHAR(80) <<UNIQUE>>
+  description : VARCHAR(255)
+}
+
+entity "authors" as authors {
+  *author_id : SERIAL <<PK>>
+  --
+  *full_name : VARCHAR(120) <<UNIQUE>>
+  biography : TEXT
+}
+
+entity "books" as books {
+  *book_id : SERIAL <<PK>>
+  --
+  *isbn : VARCHAR(20) <<UNIQUE>>
+  *title : VARCHAR(200)
+  *author_id : INT <<FK>>
+  *publisher : VARCHAR(120)
+  *category_id : INT <<FK>>
+  *publication_year : INT
+  *is_reference_only : BOOLEAN
+  *created_at : TIMESTAMP
+}
+
+entity "book_copies" as book_copies {
+  *copy_id : SERIAL <<PK>>
+  --
+  *book_id : INT <<FK>>
+  *copy_code : VARCHAR(40) <<UNIQUE>>
+  *status : VARCHAR(20)
+  shelf_location : VARCHAR(50)
+  *acquired_date : DATE
+}
+
+entity "members" as members {
+  *member_id : SERIAL <<PK>>
+  --
+  *member_code : VARCHAR(30) <<UNIQUE>>
+  *full_name : VARCHAR(120)
+  *email : VARCHAR(150) <<UNIQUE>>
+  *phone : VARCHAR(30)
+  *address : VARCHAR(255)
+  *registration_date : DATE
+  *membership_status : VARCHAR(20)
+}
+
+entity "loans" as loans {
+  *loan_id : SERIAL <<PK>>
+  --
+  *copy_id : INT <<FK>>
+  *member_id : INT <<FK>>
+  issued_by_user_id : INT <<FK>>
+  *borrow_date : DATE
+  *due_date : DATE
+  *status : VARCHAR(20)
+}
+
+entity "returns" as returns {
+  *return_id : SERIAL <<PK>>
+  --
+  *loan_id : INT <<FK, UNIQUE>>
+  received_by_user_id : INT <<FK>>
+  *return_date : DATE
+  *overdue_days : INT
+  condition_notes : VARCHAR(255)
+}
+
+entity "fines" as fines {
+  *fine_id : SERIAL <<PK>>
+  --
+  *loan_id : INT <<FK, UNIQUE>>
+  *member_id : INT <<FK>>
+  *overdue_days : INT
+  *amount : NUMERIC(10,2)
+  *paid_amount : NUMERIC(10,2)
+  *status : VARCHAR(20)
+  *assessed_date : DATE
+  *policy_applied : VARCHAR(40)
+}
+
+entity "fine_payments" as fine_payments {
+  *payment_id : SERIAL <<PK>>
+  --
+  *fine_id : INT <<FK>>
+  received_by_user_id : INT <<FK>>
+  *amount : NUMERIC(10,2)
+  *payment_method : VARCHAR(30)
+  *payment_date : TIMESTAMP
+  notes : VARCHAR(255)
+}
+
+entity "library_settings" as library_settings {
+  *setting_key : VARCHAR(60) <<PK>>
+  --
+  *setting_value : VARCHAR(255)
+  description : VARCHAR(255)
+  *updated_at : TIMESTAMP
+}
+
+roles ||--o{ users : "assigned to"
+authors ||--o{ books : "writes"
+categories ||--o{ books : "classifies"
+books ||--o{ book_copies : "has physical"
+book_copies ||--o{ loans : "lent via"
+members ||--o{ loans : "borrows"
+users ||--o{ loans : "issues"
+loans ||--o| returns : "completed by"
+users ||--o{ returns : "receives"
+loans ||--o| fines : "incurs"
+members ||--o{ fines : "owes"
+fines ||--o{ fine_payments : "settled by"
+users ||--o{ fine_payments : "collects"
+@enduml
