@@ -1,0 +1,76 @@
+@startuml 06-final-after-solid
+!theme plain
+title Final After-SOLID Architecture (ICT 431-2)
+
+package "model" {
+  abstract class LibraryItem
+  interface Borrowable
+  class PhysicalBook
+  class ReferenceBook
+  LibraryItem <|-- PhysicalBook
+  LibraryItem <|-- ReferenceBook
+  Borrowable <|.. PhysicalBook
+}
+
+package "service.contracts" {
+  interface CatalogOperations
+  interface MemberOperations
+  interface CirculationOperations
+  interface ReportExporter
+  interface OverdueNotifier
+}
+
+package "service.fine" {
+  interface FineCalculationStrategy
+  class StandardFineStrategy
+  class TieredFineStrategy
+  class GracePeriodFineStrategy
+  class FinePolicyRegistry
+  FineCalculationStrategy <|.. StandardFineStrategy
+  FineCalculationStrategy <|.. TieredFineStrategy
+  FineCalculationStrategy <|.. GracePeriodFineStrategy
+  FinePolicyRegistry o-- "*" FineCalculationStrategy
+}
+
+package "service" {
+  class ApplicationContext
+  class BookService
+  class MemberService
+  class CirculationService
+  class FineService
+  class FineCalculator
+  class ReportService
+  class CsvReportExporter
+  class NotificationService
+  class OverdueReminderPrinter
+  class LibraryManagementService
+
+  CatalogOperations <|.. BookService
+  MemberOperations <|.. MemberService
+  CirculationOperations <|.. CirculationService
+  ReportExporter <|.. CsvReportExporter
+  OverdueNotifier <|.. OverdueReminderPrinter
+  NotificationService --> OverdueNotifier
+  FineCalculator --> FinePolicyRegistry
+  CirculationService --> FineCalculator
+  FineService --> FineCalculator
+  LibraryManagementService --> BookService
+  LibraryManagementService --> MemberService
+  LibraryManagementService --> CirculationService
+  LibraryManagementService --> FineService
+  LibraryManagementService --> ReportService
+  LibraryManagementService --> ReportExporter
+  LibraryManagementService --> NotificationService
+}
+
+package "database" {
+  interface ConnectionProvider
+  class DatabaseConnectionManager
+  class AdminBootstrap
+  ConnectionProvider <|.. DatabaseConnectionManager
+  AdminBootstrap --> ConnectionProvider
+}
+
+ApplicationContext --> ConnectionProvider
+ApplicationContext --> LibraryManagementService : wires services
+@enduml

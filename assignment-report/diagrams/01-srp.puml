@@ -1,0 +1,43 @@
+@startuml 01-srp
+!theme plain
+title Stage 1: SRP Applied (Focused Services)
+
+class BookService {
+  + searchBooks(...)
+  + registerBook(...)
+  + updateBook(...)
+  + deleteBook(...)
+}
+class MemberService {
+  + searchMembers(...)
+  + registerMember(...)
+  + updateMember(...)
+}
+class CirculationService {
+  + issueLoan(...)
+  + returnLoan(...)
+}
+class FineService {
+  + loadFines(...)
+  + recordFinePayment(...)
+}
+class ReportService {
+  + loadDashboardStats()
+  + loadMemberActivityReport()
+}
+class CsvReportExporter {
+  + export(path, headers, rows)
+}
+class NotificationService {
+  + notifyOverdue(loan)
+}
+class LibraryManagementService <<Thin Facade>>
+
+LibraryManagementService --> BookService
+LibraryManagementService --> MemberService
+LibraryManagementService --> CirculationService
+LibraryManagementService --> FineService
+LibraryManagementService --> ReportService
+LibraryManagementService --> CsvReportExporter
+LibraryManagementService --> NotificationService
+@enduml

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.library.controller.BorrowingController"
+      spacing="16">
+
+    <!-- Issue Book Card -->
+    <VBox styleClass="card" spacing="12">
+        <Label text="Issue Book to Member" styleClass="section-heading"/>
+        <HBox spacing="12" alignment="BOTTOM_LEFT">
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Active Member *" styleClass="field-label"/>
+                <ComboBox fx:id="memberCombo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                <Label text="Available Copy *" styleClass="field-label"/>
+                <ComboBox fx:id="copyCombo" maxWidth="Infinity"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="145">
+                <Label text="Borrow Date *" styleClass="field-label"/>
+                <DatePicker fx:id="borrowDatePicker"/>
+            </VBox>
+            <VBox spacing="4" prefWidth="145">
+                <Label text="Due Date *" styleClass="field-label"/>
+                <DatePicker fx:id="dueDatePicker"/>
+            </VBox>
+            <Button text="Issue Book" onAction="#handleIssueBook" styleClass="btn-primary"/>
+        </HBox>
+        <Label fx:id="issueStatusLabel" wrapText="true" managed="false" visible="false"/>
+    </VBox>
+
+    <!-- Active Loans Table -->
+    <VBox styleClass="card" spacing="10" VBox.vgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Active Loans" styleClass="section-heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchField" promptText="Filter by book, copy, or member..." prefWidth="260" onAction="#refreshData"/>
+            <Button text="Search" onAction="#refreshData" styleClass="btn-secondary"/>
+        </HBox>
+
+        <TableView fx:id="activeLoansTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colLoanId" text="Loan #" prefWidth="65"/>
+                <TableColumn fx:id="colCopyCode" text="Copy Code" prefWidth="105"/>
+                <TableColumn fx:id="colBookTitle" text="Book Title" prefWidth="240"/>
+                <TableColumn fx:id="colMemberCode" text="Member Code" prefWidth="120"/>
+                <TableColumn fx:id="colMemberName" text="Member Name" prefWidth="170"/>
+                <TableColumn fx:id="colBorrowDate" text="Borrow Date" prefWidth="100"/>
+                <TableColumn fx:id="colDueDate" text="Due Date" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="95"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

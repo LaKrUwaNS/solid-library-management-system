@@ -1,0 +1,24 @@
+@startuml 04-isp
+!theme plain
+title Stage 4: ISP Applied (Segregated Service Contracts)
+
+interface CatalogOperations
+interface MemberOperations
+interface CirculationOperations
+interface ReportExporter
+interface OverdueNotifier {
+  + sendOverdueNotification(overdueLoan : Loan) : String
+}
+
+class BookService
+class MemberService
+class CirculationService
+class CsvReportExporter
+class OverdueReminderPrinter
+
+CatalogOperations <|.. BookService
+MemberOperations <|.. MemberService
+CirculationOperations <|.. CirculationService
+ReportExporter <|.. CsvReportExporter
+OverdueNotifier <|.. OverdueReminderPrinter
+@enduml

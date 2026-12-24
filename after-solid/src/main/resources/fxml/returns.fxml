@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.library.controller.ReturnController"
+      spacing="16">
+
+    <!-- Top Split: Active Loans Table + Process Return Form -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Active &amp; Overdue Loans" styleClass="section-heading"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <TextField fx:id="loanSearchField" promptText="Search book, copy, or member..." prefWidth="240" onAction="#refreshData"/>
+                <Button text="Search" onAction="#refreshData" styleClass="btn-secondary"/>
+            </HBox>
+            <TableView fx:id="activeLoansTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colLoanId" text="Loan #" prefWidth="65"/>
+                    <TableColumn fx:id="colCopyCode" text="Copy" prefWidth="95"/>
+                    <TableColumn fx:id="colBookTitle" text="Book Title" prefWidth="200"/>
+                    <TableColumn fx:id="colMemberName" text="Member" prefWidth="145"/>
+                    <TableColumn fx:id="colBorrowDate" text="Borrowed" prefWidth="95"/>
+                    <TableColumn fx:id="colDueDate" text="Due Date" prefWidth="95"/>
+                    <TableColumn fx:id="colStatus" text="Status" prefWidth="85"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox styleClass="card" spacing="12" prefWidth="360" minWidth="340">
+            <Label text="Process Book Return" styleClass="section-heading"/>
+
+            <VBox spacing="3">
+                <Label text="Selected Loan" styleClass="field-label"/>
+                <Label fx:id="selectedLoanLabel" text="None selected" wrapText="true" style="-fx-text-fill: #263238;"/>
+            </VBox>
+
+            <VBox spacing="3">
+                <Label text="Member" styleClass="field-label"/>
+                <Label fx:id="selectedMemberLabel" text="-" wrapText="true" style="-fx-text-fill: #263238;"/>
+            </VBox>
+
+            <VBox spacing="3">
+                <Label text="Book / Copy" styleClass="field-label"/>
+                <Label fx:id="selectedBookLabel" text="-" wrapText="true" style="-fx-text-fill: #263238;"/>
+            </VBox>
+
+            <VBox spacing="5">
+                <Label text="Return Date *" styleClass="field-label"/>
+                <DatePicker fx:id="returnDatePicker" onAction="#updateFinePreview" maxWidth="Infinity"/>
+            </VBox>
+
+            <HBox spacing="16">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Overdue Days" styleClass="field-label"/>
+                    <Label fx:id="overdueDaysLabel" text="0" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #263238;"/>
+                </VBox>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Estimated Fine" styleClass="field-label"/>
+                    <Label fx:id="estimatedFineLabel" text="\$0.00" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #15803D;"/>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="5">
+                <Label text="Condition Notes" styleClass="field-label"/>
+                <TextArea fx:id="conditionNotesArea" promptText="Optional condition notes..." prefRowCount="3" wrapText="true"/>
+            </VBox>
+
+            <Label fx:id="statusMessageLabel" wrapText="true" managed="false" visible="false"/>
+
+            <Button text="Confirm Return" onAction="#handleProcessReturn" styleClass="btn-success" maxWidth="Infinity"/>
+        </VBox>
+    </HBox>
+
+    <!-- Return History -->
+    <VBox styleClass="card" spacing="10" prefHeight="240">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Return History" styleClass="section-heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="historySearchField" promptText="Search return history..." prefWidth="240" onAction="#refreshHistory"/>
+            <Button text="Filter" onAction="#refreshHistory" styleClass="btn-secondary"/>
+        </HBox>
+        <TableView fx:id="returnHistoryTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colHistReturnId" text="Return #" prefWidth="70"/>
+                <TableColumn fx:id="colHistLoanId" text="Loan #" prefWidth="65"/>
+                <TableColumn fx:id="colHistCopy" text="Copy" prefWidth="95"/>
+                <TableColumn fx:id="colHistBook" text="Book Title" prefWidth="210"/>
+                <TableColumn fx:id="colHistMember" text="Member" prefWidth="150"/>
+                <TableColumn fx:id="colHistDue" text="Due Date" prefWidth="95"/>
+                <TableColumn fx:id="colHistReturnDate" text="Returned" prefWidth="95"/>
+                <TableColumn fx:id="colHistOverdue" text="Overdue Days" prefWidth="95"/>
+                <TableColumn fx:id="colHistNotes" text="Notes" prefWidth="180"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

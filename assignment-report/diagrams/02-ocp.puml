@@ -1,0 +1,26 @@
+@startuml 02-ocp
+!theme plain
+title Stage 2: OCP Applied (Strategy Pattern for Fine Policies)
+
+interface FineCalculationStrategy {
+  + getPolicyName() : String
+  + calculateFine(overdueDays, dailyRate, graceDays, maxFineCap) : BigDecimal
+}
+class StandardFineStrategy
+class TieredFineStrategy
+class GracePeriodFineStrategy
+class FinePolicyRegistry {
+  + register(strategy : FineCalculationStrategy)
+  + resolve(policyName : String) : FineCalculationStrategy
+}
+class FineCalculator {
+  - policyRegistry : FinePolicyRegistry
+  + calculateFine(overdueDays, policyName, rate, grace, cap) : BigDecimal
+}
+
+FineCalculationStrategy <|.. StandardFineStrategy
+FineCalculationStrategy <|.. TieredFineStrategy
+FineCalculationStrategy <|.. GracePeriodFineStrategy
+FinePolicyRegistry o-- "*" FineCalculationStrategy
+FineCalculator --> "1" FinePolicyRegistry
+@enduml

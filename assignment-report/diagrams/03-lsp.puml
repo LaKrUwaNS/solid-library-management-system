@@ -1,0 +1,29 @@
+@startuml 03-lsp
+!theme plain
+title Stage 3: LSP Applied (Borrowable Capability Separated)
+
+abstract class LibraryItem {
+  - itemId : int
+  - title : String
+  - categoryName : String
+  - referenceOnly : boolean
+}
+interface Borrowable {
+  + canBorrow() : boolean
+  + borrow(memberCode : String) : String
+}
+class PhysicalBook {
+  + canBorrow() : boolean
+  + borrow(memberCode : String) : String
+}
+class ReferenceBook {
+  - isbn : String
+  - authorName : String
+  - publisher : String
+  - publicationYear : int
+}
+
+LibraryItem <|-- PhysicalBook
+LibraryItem <|-- ReferenceBook
+Borrowable <|.. PhysicalBook
+@enduml

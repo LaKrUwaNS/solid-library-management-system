@@ -1,0 +1,32 @@
+@startuml 05-dip
+!theme plain
+title Stage 5: DIP Applied (ConnectionProvider & ApplicationContext)
+
+interface ConnectionProvider {
+  + getConnection() : Connection
+  + testConnection() : boolean
+}
+class DatabaseConnectionManager
+class AdminBootstrap {
+  - connectionManager : ConnectionProvider
+}
+class ApplicationContext {
+  + getBookService() : BookService
+  + getMemberService() : MemberService
+  + getCirculationService() : CirculationService
+  + getFineService() : FineService
+  + getReportService() : ReportService
+  + getReportExporter() : ReportExporter
+  + getNotificationService() : NotificationService
+}
+class NotificationService {
+  - overdueNotifier : OverdueNotifier
+}
+interface OverdueNotifier
+
+ConnectionProvider <|.. DatabaseConnectionManager
+AdminBootstrap --> ConnectionProvider
+ApplicationContext --> ConnectionProvider
+ApplicationContext --> NotificationService
+NotificationService --> OverdueNotifier
+@enduml

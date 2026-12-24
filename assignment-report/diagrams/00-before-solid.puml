@@ -1,0 +1,40 @@
+@startuml 00-before-solid
+!theme plain
+title Before-SOLID Initial Architecture
+
+abstract class LibraryItem {
+  - itemId : int
+  - title : String
+  - categoryName : String
+  - referenceOnly : boolean
+  + {abstract} borrow(memberCode : String) : String
+}
+class PhysicalBook {
+  + borrow(memberCode : String) : String
+}
+class ReferenceBook {
+  + borrow(memberCode : String) : String <<throws UnsupportedOperationException>>
+}
+interface LibraryOperations {
+  + searchBooks(...)
+  + registerBook(...)
+  + deleteBook(...)
+  + searchMembers(...)
+  + registerMember(...)
+  + issueLoan(...)
+  + returnLoan(...)
+  + exportReportToCsv(...)
+  + sendOverdueNotification(...)
+}
+class LibraryManagementService <<SRP, ISP, DIP Violation>>
+class OverdueReminderPrinter <<ISP Violation: 8 stub methods>>
+class FineCalculator <<OCP Violation: switch statement>>
+class DatabaseConnectionManager
+
+LibraryItem <|-- PhysicalBook
+PhysicalBook <|-- ReferenceBook
+LibraryOperations <|.. LibraryManagementService
+LibraryOperations <|.. OverdueReminderPrinter
+LibraryManagementService --> FineCalculator
+LibraryManagementService --> DatabaseConnectionManager
+@enduml
