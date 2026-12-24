@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SOLID Library Logo">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#15803D"/>
+  <!-- Left open book page -->
+  <path d="M16 20 C22 18, 28 19, 31 23 L31 46 C28 43, 22 42, 16 44 Z" fill="#FFFFFF"/>
+  <!-- Right open book page -->
+  <path d="M48 20 C42 18, 36 19, 33 23 L33 46 C36 43, 42 42, 48 44 Z" fill="#DCFCE7"/>
+  <!-- Center spine accent -->
+  <rect x="31" y="22" width="2" height="24" rx="1" fill="#15803D"/>
+  <!-- Minimal page lines -->
+  <path d="M20 27 L27 28 M20 32 L27 33 M20 37 L27 38" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M37 28 L44 27 M37 33 L44 32 M37 38 L44 37" stroke="#15803D" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

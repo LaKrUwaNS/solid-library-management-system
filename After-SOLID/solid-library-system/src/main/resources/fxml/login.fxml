@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.library.controller.LoginController"
+           styleClass="login-root">
+
+    <!-- Subtle decorative corner circles (non-interactive) -->
+    <Pane mouseTransparent="true" StackPane.alignment="TOP_LEFT">
+        <Circle radius="170" layoutX="20" layoutY="10" styleClass="login-circle-lg"/>
+        <Circle radius="95" layoutX="150" layoutY="30" styleClass="login-circle-sm"/>
+    </Pane>
+    <Pane mouseTransparent="true" StackPane.alignment="BOTTOM_RIGHT">
+        <Circle radius="190" layoutX="930" layoutY="620" styleClass="login-circle-md"/>
+        <Circle radius="100" layoutX="810" layoutY="610" styleClass="login-circle-sm"/>
+    </Pane>
+
+    <!-- Centered Login Card -->
+    <VBox alignment="CENTER" maxWidth="430" spacing="18" styleClass="login-card">
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <StackPane fx:id="logoContainer"/>
+            <VBox spacing="2" alignment="CENTER_LEFT">
+                <Label text="SOLID Library" styleClass="login-title"/>
+                <Label text="Library Management System • ICT 431-2" styleClass="login-subtitle"/>
+            </VBox>
+        </HBox>
+
+        <VBox spacing="6">
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="Enter your username"/>
+        </VBox>
+
+        <VBox spacing="6">
+            <Label text="Password" styleClass="field-label"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <StackPane HBox.hgrow="ALWAYS">
+                    <PasswordField fx:id="passwordField" promptText="Enter your password" onAction="#handleLogin"/>
+                    <TextField fx:id="passwordVisibleField" promptText="Enter your password"
+                               onAction="#handleLogin" visible="false" managed="false"/>
+                </StackPane>
+                <Button fx:id="togglePasswordButton" text="Show" onAction="#handleTogglePassword"
+                        styleClass="icon-toggle-btn"/>
+            </HBox>
+        </VBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button fx:id="loginButton" text="Sign In" onAction="#handleLogin"
+                    defaultButton="true" styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24"
+                               managed="false" visible="false"/>
+        </HBox>
+
+        <Label text="Authorised staff only. Credentials are verified securely against PostgreSQL."
+               styleClass="helper-text" wrapText="true">
+            <VBox.margin>
+                <Insets top="2"/>
+            </VBox.margin>
+        </Label>
+    </VBox>
+</StackPane>
